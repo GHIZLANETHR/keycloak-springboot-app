@@ -1,4 +1,5 @@
-package org.ghizlane.keycloakspringbootapp;
+
+package org.ghizlane;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -7,7 +8,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class KeycloakSpringbootAppApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(KeycloakSpringbootAppApplication.class, args);
+        SpringApplication.run(
+                KeycloakSpringbootAppApplication.class,
+                args
+        );
     }
-
 }

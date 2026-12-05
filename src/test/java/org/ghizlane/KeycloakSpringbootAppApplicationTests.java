@@ -1,4 +1,4 @@
-package org.ghizlane.keycloakspringbootapp;
+package org.ghizlane;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
