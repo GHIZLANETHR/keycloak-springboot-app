@@ -18,7 +18,6 @@ import org.springframework.security.web.SecurityFilterChain;
 
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.List;
 import java.util.Map;
 
 @Configuration
@@ -32,20 +31,33 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable())
 
+
                 .authorizeHttpRequests(auth -> auth
 
+                        // Swagger public
+                        .requestMatchers(
+                                "/swagger-ui.html",
+                                "/swagger-ui/**",
+                                "/v3/api-docs/**"
+                        ).permitAll()
+
+                        // API publique
                         .requestMatchers("/api/public/**")
                         .permitAll()
 
+                        // API ADMIN
                         .requestMatchers("/api/admin/**")
                         .hasRole("ADMIN")
 
+                        // API USER et ADMIN
                         .requestMatchers("/api/user/**")
                         .hasAnyRole("USER", "ADMIN")
 
+                        // Autres API
                         .anyRequest()
                         .authenticated()
                 )
+
 
                 .oauth2ResourceServer(oauth2 ->
                         oauth2.jwt(jwt ->

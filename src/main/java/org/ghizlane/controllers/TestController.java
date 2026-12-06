@@ -1,6 +1,8 @@
 
 package org.ghizlane.controllers;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -13,7 +15,10 @@ import java.util.Map;
 @RequestMapping("/api")
 public class TestController {
 
-    // Accessible sans authentification
+    @Operation(
+            summary = "API publique",
+            description = "Accessible sans authentification"
+    )
     @GetMapping("/public")
     public Map<String, String> publicEndpoint() {
 
@@ -23,7 +28,11 @@ public class TestController {
         );
     }
 
-    // Accessible aux utilisateurs USER et ADMIN
+    @Operation(
+            summary = "Profil utilisateur",
+            description = "Accessible aux rôles USER et ADMIN",
+            security = @SecurityRequirement(name = "bearerAuth")
+    )
     @GetMapping("/user/profile")
     public Map<String, Object> userProfile(
             Authentication authentication) {
@@ -32,15 +41,17 @@ public class TestController {
 
         return Map.of(
                 "message", "Authentification réussie",
-                "username", jwt.getClaimAsString(
-                        "preferred_username"
-                ),
+                "username", jwt.getClaimAsString("preferred_username"),
                 "email", jwt.getClaimAsString("email"),
                 "subject", jwt.getSubject()
         );
     }
 
-    // Accessible uniquement aux ADMIN
+    @Operation(
+            summary = "Dashboard administrateur",
+            description = "Accessible uniquement au rôle ADMIN",
+            security = @SecurityRequirement(name = "bearerAuth")
+    )
     @GetMapping("/admin/dashboard")
     public Map<String, String> adminDashboard() {
 
@@ -50,7 +61,11 @@ public class TestController {
         );
     }
 
-    // Accessible aux utilisateurs authentifiés
+    @Operation(
+            summary = "API sécurisée",
+            description = "Accessible à tout utilisateur authentifié",
+            security = @SecurityRequirement(name = "bearerAuth")
+    )
     @GetMapping("/secure")
     public Map<String, String> secureEndpoint() {
 
